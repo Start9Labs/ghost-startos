@@ -1,93 +1,78 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '6.80.0:0',
+  version: '6.81.0:0',
   releaseNotes: {
-    en_US: `Updated Ghost to 6.80.0.
+    en_US: `Updated Ghost to 6.81.0.
 
 **Features**
 
-- Comment analytics.
-- A Replies tab on social web profiles, and the option to use your site's domain as your Bluesky handle.
-- Negating a group of conditions in filters, and headings in the call to action card.
+- Refreshed colors in Ghost Admin.
 
 **Fixes**
 
-- Pasting into an empty heading or at the start of a heading now keeps the heading and the pasted content.
-- Site exports now include Stripe Checkout settings and custom fields.
-- Fixed paid signups and checkouts failing on long buyer names or Stripe metadata limits, partial refunds marking gifts as refunded, and sites sharing a Stripe account completing each other's checkouts.
-- Animated PNG uploads keep their animation, and expired complimentary access is removed on time.
-- Free newsletter subscribers load faster in Members, and their CSV exports start without delay.
+- Scheduled posts no longer publish after being unscheduled in bulk, and unscheduling in bulk no longer reverts a post that had just published.
+- Members no longer keep paid access after their gift ends, and keep their offer discount when re-selecting their current plan.
+- Fixed site pages hanging on themes with recursive layouts, and the comments list erroring when Reported is combined with other filters.
+- Decimal numbers in member filters are no longer read as whole numbers.
 
-[Full upstream release notes](https://github.com/TryGhost/Ghost/releases/tag/v6.80.0)`,
-    es_ES: `Actualiza Ghost a 6.80.0.
+[Full upstream release notes](https://github.com/TryGhost/Ghost/releases/tag/v6.81.0)`,
+    es_ES: `Actualiza Ghost a 6.81.0.
 
 **Novedades**
 
-- Analíticas de comentarios.
-- Una pestaña de Respuestas en los perfiles de la web social y la opción de usar el dominio de tu sitio como identificador de Bluesky.
-- Negación de un grupo de condiciones en los filtros y encabezados en la tarjeta de llamada a la acción.
+- Colores renovados en Ghost Admin.
 
 **Correcciones**
 
-- Pegar en un encabezado vacío o al inicio de un encabezado ahora conserva el encabezado y el contenido pegado.
-- Las exportaciones del sitio ahora incluyen los ajustes de Stripe Checkout y los campos personalizados.
-- Corrige los registros y pagos que fallaban con nombres de comprador largos o por los límites de metadatos de Stripe, los reembolsos parciales que marcaban regalos como reembolsados, y los sitios que comparten una cuenta de Stripe completando los pagos de otros.
-- Las subidas de PNG animados conservan su animación y el acceso de cortesía caducado se retira a tiempo.
-- Los suscriptores gratuitos del boletín cargan más rápido en Miembros y sus exportaciones CSV comienzan sin demora.
+- Las publicaciones programadas ya no se publican tras desprogramarlas en bloque, y desprogramar en bloque ya no revierte una publicación recién publicada.
+- Los miembros ya no conservan el acceso de pago cuando termina su regalo, y conservan su descuento de oferta al volver a seleccionar su plan actual.
+- Corrige las páginas del sitio que se bloqueaban con temas de diseños recursivos y la lista de comentarios que fallaba al combinar Reportados con otros filtros.
+- Los números decimales en los filtros de miembros ya no se interpretan como números enteros.
 
-[Notas completas de la versión original](https://github.com/TryGhost/Ghost/releases/tag/v6.80.0)`,
-    de_DE: `Aktualisiert Ghost auf 6.80.0.
+[Notas completas de la versión original](https://github.com/TryGhost/Ghost/releases/tag/v6.81.0)`,
+    de_DE: `Aktualisiert Ghost auf 6.81.0.
 
 **Neuerungen**
 
-- Kommentar-Analysen.
-- Ein Antworten-Tab in Social-Web-Profilen und die Option, die Domain der Website als Bluesky-Handle zu verwenden.
-- Negieren einer Gruppe von Bedingungen in Filtern und Überschriften in der Call-to-Action-Karte.
+- Überarbeitete Farben in Ghost Admin.
 
 **Fehlerbehebungen**
 
-- Einfügen in eine leere Überschrift oder am Anfang einer Überschrift behält jetzt die Überschrift und den eingefügten Inhalt bei.
-- Website-Exporte enthalten jetzt die Stripe-Checkout-Einstellungen und benutzerdefinierte Felder.
-- Behebt fehlschlagende kostenpflichtige Anmeldungen und Checkouts bei langen Käufernamen oder Stripe-Metadatenlimits, Teilerstattungen, die Geschenke als erstattet markierten, und Websites mit gemeinsamem Stripe-Konto, die gegenseitig ihre Checkouts abschlossen.
-- Hochgeladene animierte PNGs behalten ihre Animation, und abgelaufener kostenloser Zugang wird rechtzeitig entfernt.
-- Kostenlose Newsletter-Abonnenten laden unter Mitglieder schneller, und ihre CSV-Exporte starten ohne Verzögerung.
+- Geplante Beiträge werden nach dem gesammelten Aufheben der Planung nicht mehr veröffentlicht, und das gesammelte Aufheben der Planung setzt einen gerade veröffentlichten Beitrag nicht mehr zurück.
+- Mitglieder behalten nach Ablauf ihres Geschenks keinen kostenpflichtigen Zugang mehr und behalten ihren Angebotsrabatt, wenn sie ihren aktuellen Tarif erneut auswählen.
+- Behebt hängende Website-Seiten bei Themes mit rekursiven Layouts und Fehler in der Kommentarliste, wenn Gemeldet mit anderen Filtern kombiniert wird.
+- Dezimalzahlen in Mitgliederfiltern werden nicht mehr als ganze Zahlen gelesen.
 
-[Vollständige Upstream-Versionshinweise](https://github.com/TryGhost/Ghost/releases/tag/v6.80.0)`,
-    pl_PL: `Aktualizuje Ghost do 6.80.0.
+[Vollständige Upstream-Versionshinweise](https://github.com/TryGhost/Ghost/releases/tag/v6.81.0)`,
+    pl_PL: `Aktualizuje Ghost do 6.81.0.
 
 **Nowości**
 
-- Analityka komentarzy.
-- Karta Odpowiedzi w profilach sieci społecznościowej oraz możliwość używania domeny witryny jako identyfikatora Bluesky.
-- Negowanie grupy warunków w filtrach oraz nagłówki w karcie wezwania do działania.
+- Odświeżone kolory w Ghost Admin.
 
 **Poprawki**
 
-- Wklejanie do pustego nagłówka lub na początku nagłówka zachowuje teraz nagłówek i wklejoną treść.
-- Eksporty witryny zawierają teraz ustawienia Stripe Checkout i pola niestandardowe.
-- Naprawia nieudane płatne rejestracje i zakupy przy długich nazwiskach kupujących lub limitach metadanych Stripe, częściowe zwroty oznaczające prezenty jako zwrócone oraz witryny współdzielące konto Stripe, które finalizowały nawzajem swoje zakupy.
-- Przesłane animowane pliki PNG zachowują animację, a wygasły bezpłatny dostęp jest usuwany na czas.
-- Darmowi subskrybenci newslettera ładują się szybciej w sekcji Członkowie, a ich eksporty CSV zaczynają się bez opóźnień.
+- Zaplanowane wpisy nie są już publikowane po zbiorczym anulowaniu harmonogramu, a zbiorcze anulowanie harmonogramu nie cofa już właśnie opublikowanego wpisu.
+- Członkowie nie zachowują już płatnego dostępu po zakończeniu prezentu i zachowują rabat z oferty przy ponownym wyborze bieżącego planu.
+- Naprawia zawieszanie się stron witryny w motywach z rekurencyjnymi układami oraz błąd listy komentarzy przy łączeniu filtra Zgłoszone z innymi filtrami.
+- Liczby dziesiętne w filtrach członków nie są już odczytywane jako liczby całkowite.
 
-[Pełne informacje o wydaniu upstream](https://github.com/TryGhost/Ghost/releases/tag/v6.80.0)`,
-    fr_FR: `Met à jour Ghost vers 6.80.0.
+[Pełne informacje o wydaniu upstream](https://github.com/TryGhost/Ghost/releases/tag/v6.81.0)`,
+    fr_FR: `Met à jour Ghost vers 6.81.0.
 
 **Nouveautés**
 
-- Statistiques des commentaires.
-- Un onglet Réponses sur les profils du web social et la possibilité d'utiliser le domaine du site comme identifiant Bluesky.
-- La négation d'un groupe de conditions dans les filtres et des titres dans la carte d'appel à l'action.
+- Couleurs renouvelées dans Ghost Admin.
 
 **Corrections**
 
-- Coller dans un titre vide ou au début d'un titre conserve désormais le titre et le contenu collé.
-- Les exports du site incluent désormais les réglages de Stripe Checkout et les champs personnalisés.
-- Corrige les inscriptions et paiements qui échouaient avec un nom d'acheteur trop long ou les limites de métadonnées de Stripe, les remboursements partiels qui marquaient les cadeaux comme remboursés, et les sites partageant un compte Stripe qui finalisaient les paiements les uns des autres.
-- Les PNG animés téléversés conservent leur animation et l'accès gratuit expiré est retiré à temps.
-- Les abonnés gratuits à la newsletter se chargent plus vite dans Membres et leurs exports CSV démarrent sans délai.
+- Les articles programmés ne sont plus publiés après une déprogrammation groupée, et la déprogrammation groupée ne rétablit plus un article qui venait d'être publié.
+- Les membres ne conservent plus leur accès payant à la fin de leur cadeau et conservent leur remise d'offre en resélectionnant leur formule actuelle.
+- Corrige les pages du site qui se bloquaient avec des thèmes à mises en page récursives et la liste des commentaires en erreur lorsque Signalés est combiné à d'autres filtres.
+- Les nombres décimaux dans les filtres de membres ne sont plus lus comme des nombres entiers.
 
-[Notes de version complètes du projet amont](https://github.com/TryGhost/Ghost/releases/tag/v6.80.0)`,
+[Notes de version complètes du projet amont](https://github.com/TryGhost/Ghost/releases/tag/v6.81.0)`,
   },
   migrations: {
     up: async ({ effects }) => {},
