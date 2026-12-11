@@ -28,7 +28,7 @@ export const v_6_77_0_1 = VersionInfo.of({
         effects,
         { imageId: 'mysql' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'mysql',
+          volume: sdk.volumes.mysql,
           subpath: null,
           mountpoint: MYSQL_DATADIR,
           readonly: false,

@@ -71,7 +71,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'mysql' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'mysql',
+      volume: sdk.volumes.mysql,
       subpath: null,
       mountpoint: MYSQL_DATADIR,
       readonly: false,
@@ -106,17 +106,20 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Ghost Database'),
-        fn: async () => {
-          const { exitCode } = await mysqlSub.exec([
-            'mysql',
-            '-h',
-            '127.0.0.1',
-            '-u',
-            'root',
-            `-p${database__connection__password}`,
-            '-e',
-            'SELECT 1',
-          ])
+        fn: async (signal) => {
+          const { exitCode } = await mysqlSub.exec(
+            [
+              'mysql',
+              '-h',
+              '127.0.0.1',
+              '-u',
+              'root',
+              `-p${database__connection__password}`,
+              '-e',
+              'SELECT 1',
+            ],
+            { abort: signal },
+          )
 
           return {
             result: exitCode === 0 ? 'success' : 'starting',
@@ -138,7 +141,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         effects,
         { imageId: 'ghost' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'content',
+          volume: sdk.volumes.content,
           subpath: null,
           mountpoint: '/var/lib/ghost/content',
           readonly: false,
@@ -163,18 +166,21 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Ghost Server'),
-        fn: async () => {
-          const res = await mysqlSub.exec([
-            'mysql',
-            '-u',
-            'root',
-            `-p${database__connection__password}`,
-            'ghost',
-            '-e',
-            "SELECT 1 FROM settings WHERE `key` = 'db_hash' LIMIT 1;",
-            '--silent',
-            '--skip-column-names',
-          ])
+        fn: async (signal) => {
+          const res = await mysqlSub.exec(
+            [
+              'mysql',
+              '-u',
+              'root',
+              `-p${database__connection__password}`,
+              'ghost',
+              '-e',
+              "SELECT 1 FROM settings WHERE `key` = 'db_hash' LIMIT 1;",
+              '--silent',
+              '--skip-column-names',
+            ],
+            { abort: signal },
+          )
 
           const stdout = (res.stdout as string).trim()
           const stderr = (res.stderr as string).toLowerCase()
