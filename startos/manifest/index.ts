@@ -14,13 +14,13 @@ export const manifest = setupManifest({
   images: {
     ghost: {
       source: {
-        dockerTag: 'ghost:6.85.0-alpine',
+        dockerTag: 'ghost:6.85.1-alpine',
       },
       arch: ['x86_64', 'aarch64'],
     },
     mysql: {
       source: {
-        dockerTag: 'mysql:8.4.13',
+        dockerTag: 'mysql:8.4.13.1',
       },
       arch: ['x86_64', 'aarch64'],
     },
