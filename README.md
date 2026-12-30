@@ -86,10 +86,10 @@ One model, and it holds the values Ghost's own configuration file would otherwis
 | ----------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `privacy__useTinfoil`               | `true` at install               | Disables the built-in features that would reach third parties — Gravatar, update checks, RPC pings, structured data, external integrations |
 | `privacy__useUpdateCheck`           | `false`                         | Updates come from the registry, not from Ghost's own check                                                                                 |
-| `security__staffDeviceVerification` | `false`                         | Device verification emails a code, which a server with no SMTP cannot send — leaving staff unable to sign in                               |
+| `security__staffDeviceVerification` | `true` with SMTP, else `false`  | Device verification emails a code, which a server with no SMTP cannot send — leaving staff unable to sign in                               |
 | `referrerPolicy`                    | `no-referrer`                   | Outbound links do not carry the site's address                                                                                             |
 | `database__*`                       | Points at the bundled MySQL     | Wiring                                                                                                                                     |
-| `mail__*`                           | Derived from the SMTP selection | Absent unless configured                                                                                                                   |
+| `mail__*`                           | Derived from the SMTP selection | Absent without credentials; otherwise uses implicit TLS or requires STARTTLS                                                               |
 
 ## Dependencies
 
@@ -149,7 +149,8 @@ Sets up outbound email.
 - **What it changes:** `smtp` in `store.json`; the credentials become Ghost's mailer environment on the next start.
 - **Cost:** seconds, then a restart.
 - **Repeat safety:** idempotent; the form is pre-filled.
-- **What it unlocks:** member and subscriber login, which is passwordless and therefore impossible without email. The Member Login health check reports which state you are in.
+- **What it unlocks:** member and subscriber login, which is passwordless. The Member/Subscriber Login health check reports SMTP configuration, not delivery.
+- **Worth knowing:** it also turns staff device verification on and off. Disabling SMTP, or clearing the system SMTP it relies on, suspends Ghost's setting that requires an emailed 2FA code too.
 
 ### Reset Owner Password
 
@@ -160,6 +161,7 @@ Generates a new password for the site owner. Run it when locked out; other staff
 - **Repeat safety:** safe to re-run; each run generates a fresh password.
 - **Confirmation:** asks before running, since the current password stops working.
 - **Outputs:** the new password, masked and copyable, shown once.
+- **Worth knowing:** a password reset does not change staff device verification. If configured SMTP does not deliver codes, repair it or use **Configure SMTP** to disable it.
 
 ## Tasks
 
@@ -202,7 +204,7 @@ A backup taken by a release that dumped the database restores with that release'
 2. **Admin login works only at the primary URL.** Reaching `/ghost` at another published address will not authenticate.
 3. **Tinfoil mode is on by default**, and some interface elements do not render as a result.
 4. **Ghost's own update check is disabled.** Updates arrive through the StartOS registry.
-5. **Staff device verification is off**, because it depends on email that a server without SMTP cannot send.
+5. **Staff device verification needs SMTP.** With SMTP configured, staff signing in from a new device must enter an emailed code; without it, verification is off.
 6. **Members and subscribers cannot log in without SMTP**, since their login is passwordless.
 7. **No riscv64 build.** x86_64 and aarch64 only.
 
@@ -246,7 +248,8 @@ startos_managed_env_vars:
   - mail__options__port # when SMTP is configured
   - mail__options__auth__user # when SMTP is configured
   - mail__options__auth__pass # when SMTP is configured
-  - mail__options__secure # when SMTP is configured with implicit TLS
+  - mail__options__secure # when SMTP is configured; true for implicit TLS
+  - mail__options__requireTLS # when SMTP is configured; true for STARTTLS
   - mail__from # when SMTP is configured
 dependencies: []
 interfaces:

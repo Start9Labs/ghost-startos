@@ -24,7 +24,9 @@ export const manageSmtp = sdk.Action.withInput(
     description: i18n(
       'Add SMTP credentials so Ghost can send account-related emails. Members and subscribers can log in only once SMTP is configured.',
     ),
-    warning: null,
+    warning: i18n(
+      'Staff may need an emailed code to sign in. If codes do not arrive, fix SMTP or select Disabled. Disabling SMTP also stops member sign-in emails.',
+    ),
     allowedStatuses: 'any',
     group: null,
     visibility: 'enabled',

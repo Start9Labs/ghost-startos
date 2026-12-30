@@ -52,18 +52,18 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   let smtpEnv = {} as SMTP_ENV
   if (smtpCredentials) {
+    const implicitTls = smtpCredentials.security === 'tls'
     smtpEnv = {
       mail__transport: 'SMTP',
       mail__options__host: smtpCredentials.host,
       mail__options__port: String(smtpCredentials.port),
       mail__options__auth__user: smtpCredentials.username,
+      mail__options__secure: String(implicitTls),
+      mail__options__requireTLS: String(!implicitTls),
       mail__from: smtpCredentials.from,
     }
     if (smtpCredentials.password) {
       smtpEnv['mail__options__auth__pass'] = smtpCredentials.password
-    }
-    if (smtpCredentials.security === 'tls') {
-      smtpEnv['mail__options__secure'] = 'true'
     }
   }
 
@@ -159,7 +159,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
           database__connection__database: 'ghost',
           privacy__useTinfoil: String(privacy__useTinfoil),
           privacy__useUpdateCheck: 'false',
-          security__staffDeviceVerification: 'false',
+          // SMTP delivery failures must not disable staff verification.
+          security__staffDeviceVerification: String(smtpCredentials !== null),
           referrerPolicy: 'no-referrer',
           ...smtpEnv,
         },
@@ -236,7 +237,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
             ? {
                 result: 'success',
                 message: i18n(
-                  'SMTP configured, members/subscribers can log in',
+                  'SMTP configured. Email delivery is not checked.',
                 ),
               }
             : {
@@ -259,5 +260,6 @@ type SMTP_ENV = {
   mail__options__auth__user?: string
   mail__options__auth__pass?: string
   mail__options__secure?: string
+  mail__options__requireTLS?: string
   mail__from?: string
 }
