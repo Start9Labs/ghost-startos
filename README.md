@@ -89,7 +89,7 @@ One model, and it holds the values Ghost's own configuration file would otherwis
 | `security__staffDeviceVerification` | `true` with SMTP, else `false`  | Device verification emails a code, which a server with no SMTP cannot send — leaving staff unable to sign in                               |
 | `referrerPolicy`                    | `no-referrer`                   | Outbound links do not carry the site's address                                                                                             |
 | `database__*`                       | Points at the bundled MySQL     | Wiring                                                                                                                                     |
-| `mail__*`                           | Derived from the SMTP selection | Absent unless configured                                                                                                                   |
+| `mail__*`                           | Derived from the SMTP selection | Absent without credentials; otherwise uses implicit TLS or requires STARTTLS                                                               |
 
 ## Dependencies
 
@@ -149,7 +149,7 @@ Sets up outbound email.
 - **What it changes:** `smtp` in `store.json`; the credentials become Ghost's mailer environment on the next start.
 - **Cost:** seconds, then a restart.
 - **Repeat safety:** idempotent; the form is pre-filled.
-- **What it unlocks:** member and subscriber login, which is passwordless and therefore impossible without email. The Member Login health check reports which state you are in.
+- **What it unlocks:** member and subscriber login, which is passwordless. The Member/Subscriber Login health check reports SMTP configuration, not delivery.
 - **Worth knowing:** it also turns staff device verification on and off. Disabling SMTP, or clearing the system SMTP it relies on, suspends Ghost's setting that requires an emailed 2FA code too.
 
 ### Reset Owner Password
@@ -161,7 +161,7 @@ Generates a new password for the site owner. Run it when locked out; other staff
 - **Repeat safety:** safe to re-run; each run generates a fresh password.
 - **Confirmation:** asks before running, since the current password stops working.
 - **Outputs:** the new password, masked and copyable, shown once.
-- **Worth knowing:** it does not bypass staff device verification. If sign-in codes are not arriving, also set **Configure SMTP** to disabled.
+- **Worth knowing:** a password reset does not change staff device verification. If configured SMTP does not deliver codes, repair it or use **Configure SMTP** to disable it.
 
 ## Tasks
 
@@ -248,7 +248,8 @@ startos_managed_env_vars:
   - mail__options__port # when SMTP is configured
   - mail__options__auth__user # when SMTP is configured
   - mail__options__auth__pass # when SMTP is configured
-  - mail__options__secure # when SMTP is configured with implicit TLS
+  - mail__options__secure # when SMTP is configured; true for implicit TLS
+  - mail__options__requireTLS # when SMTP is configured; true for STARTTLS
   - mail__from # when SMTP is configured
 dependencies: []
 interfaces:

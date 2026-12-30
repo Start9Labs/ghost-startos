@@ -31,12 +31,13 @@ const dict = {
   'Admin Portal': 27,
   'Login will only succeed at ${url}/ghost. Use the "Set Primary URL" Action to select a different URL.': 28,
   'Member/Subscriber Login': 29,
-  'SMTP configured, members/subscribers can log in': 30,
+  'SMTP configured. Email delivery is not checked.': 30,
   'SMTP required for member/subscriber login. Use the SMTP action to enable.': 31,
   'If Ghost is running, it restarts with tinfoil mode on. Some parts of its UI may stop rendering properly.': 32,
   'If Ghost is running, it restarts with tinfoil mode off, turning back on the built-in features that can expose your IP address.': 33,
   "Replaces the site owner's password. The current password stops working, and the new one is shown only once.": 34,
   'Ghost cannot start without a primary URL. Run the Set Primary Url action, then start the service.': 35,
+  'Staff may need an emailed code to sign in. If codes do not arrive, fix SMTP or select Disabled. Disabling SMTP also stops member sign-in emails.': 36,
 } as const
 
 export type I18nKey = keyof typeof dict

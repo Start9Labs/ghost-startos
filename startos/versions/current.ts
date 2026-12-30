@@ -7,13 +7,13 @@ export const current = VersionInfo.of({
 
 **Before updating**
 
-- Check that Ghost can send email and that each staff account has an email address its owner can read
+- Check that Ghost can send email using the selected encryption mode (TLS or STARTTLS) and that each staff member can receive it at their account address
 - If you get locked out, disable SMTP with the "Configure SMTP" action
 
 **Security**
 
-- Staff signing in from a new device must enter a code sent by email
-- New setting under Settings → Staff: require email 2FA codes on all staff logins
+- Returning staff signing in with a password on a new device must enter an emailed code
+- In Settings → Staff, you can also require the code on trusted devices when staff sign in with a password
 - Members who enter too many wrong sign-in codes must use the link in the email or request a new code
 
 Also includes minor fixes and dependency updates.
@@ -23,13 +23,13 @@ Also includes minor fixes and dependency updates.
 
 **Antes de actualizar**
 
-- Compruebe que Ghost puede enviar correo y que cada cuenta del personal tiene una dirección de correo que su titular puede leer
+- Compruebe que Ghost puede enviar correo con el modo de cifrado seleccionado (TLS o STARTTLS) y que cada miembro del personal puede recibirlo en la dirección de su cuenta
 - Si pierde el acceso, desactive SMTP con la acción "Configurar SMTP"
 
 **Seguridad**
 
-- El personal que inicie sesión desde un dispositivo nuevo debe introducir un código enviado por correo
-- Nuevo ajuste en Settings → Staff: exigir códigos 2FA por correo en todos los inicios de sesión del personal
+- Tras su primer inicio de sesión, el personal debe introducir un código enviado por correo al iniciar sesión con una contraseña en un dispositivo nuevo
+- En Settings → Staff también se puede exigir el código al iniciar sesión con una contraseña en dispositivos de confianza
 - Los miembros que fallen demasiadas veces el código de inicio de sesión deben usar el enlace del correo o solicitar un código nuevo
 
 También incluye correcciones menores y actualizaciones de dependencias.
@@ -39,13 +39,13 @@ También incluye correcciones menores y actualizaciones de dependencias.
 
 **Vor dem Update**
 
-- Prüfen Sie, dass Ghost E-Mails senden kann und jedes Mitarbeiterkonto eine E-Mail-Adresse hat, deren Postfach die Person lesen kann
+- Prüfen Sie, ob Ghost E-Mails mit der gewählten Verschlüsselung (TLS oder STARTTLS) senden kann und alle Mitarbeiter E-Mails unter ihrer Kontoadresse empfangen können
 - Falls Sie ausgesperrt sind, deaktivieren Sie SMTP über die Aktion "SMTP konfigurieren"
 
 **Sicherheit**
 
-- Mitarbeiter müssen bei der Anmeldung von einem neuen Gerät einen per E-Mail gesendeten Code eingeben
-- Neue Einstellung unter Settings → Staff: E-Mail-2FA-Codes für alle Mitarbeiteranmeldungen verlangen
+- Nach der ersten Anmeldung benötigen Mitarbeiter bei der Anmeldung mit Passwort auf einem neuen Gerät einen Code per E-Mail
+- Unter Settings → Staff können Sie den Code bei der Anmeldung mit Passwort auch auf vertrauenswürdigen Geräten verlangen
 - Mitglieder, die zu oft einen falschen Anmeldecode eingeben, müssen den Link in der E-Mail verwenden oder einen neuen Code anfordern
 
 Enthält außerdem kleinere Fehlerbehebungen und aktualisierte Abhängigkeiten.
@@ -55,13 +55,13 @@ Enthält außerdem kleinere Fehlerbehebungen und aktualisierte Abhängigkeiten.
 
 **Przed aktualizacją**
 
-- Sprawdź, czy Ghost może wysyłać e-maile i czy każde konto personelu ma adres e-mail, do którego skrzynki jego właściciel ma dostęp
+- Sprawdź, czy Ghost może wysyłać pocztę w wybranym trybie szyfrowania (TLS lub STARTTLS) i czy każdy członek personelu może odbierać wiadomości na adres przypisany do konta
 - W razie utraty dostępu wyłącz SMTP za pomocą akcji "Konfiguracja SMTP"
 
 **Bezpieczeństwo**
 
-- Personel logujący się z nowego urządzenia musi podać kod wysłany e-mailem
-- Nowe ustawienie w Settings → Staff: wymagaj kodów 2FA przy każdym logowaniu personelu
+- Po pierwszym zalogowaniu personel musi podać kod z e-maila przy logowaniu hasłem na nowym urządzeniu
+- W Settings → Staff możesz wymagać kodu przy logowaniu hasłem również na zaufanych urządzeniach
 - Członkowie, którzy zbyt wiele razy podadzą błędny kod logowania, muszą użyć linku z wiadomości e-mail lub poprosić o nowy kod
 
 Zawiera też drobne poprawki i aktualizacje zależności.
@@ -71,13 +71,13 @@ Zawiera też drobne poprawki i aktualizacje zależności.
 
 **Avant la mise à jour**
 
-- Vérifiez que Ghost peut envoyer des e-mails et que chaque compte du personnel a une adresse e-mail que son titulaire peut consulter
+- Vérifiez que Ghost peut envoyer des e-mails avec le chiffrement choisi (TLS ou STARTTLS) et que chaque membre du personnel peut les recevoir à l’adresse de son compte
 - En cas de blocage, désactivez SMTP avec l'action « Configurer SMTP »
 
 **Sécurité**
 
-- Le personnel qui se connecte depuis un nouvel appareil doit saisir un code envoyé par e-mail
-- Nouveau réglage dans Settings → Staff : exiger les codes 2FA par e-mail à chaque connexion du personnel
+- Après leur première connexion, les membres du personnel doivent saisir un code reçu par e-mail lorsqu’ils se connectent avec un mot de passe depuis un nouvel appareil
+- Dans Settings → Staff, vous pouvez aussi exiger le code lors des connexions par mot de passe depuis un appareil de confiance
 - Les membres qui saisissent trop de codes de connexion erronés doivent utiliser le lien reçu par e-mail ou demander un nouveau code
 
 Comprend aussi des corrections mineures et des mises à jour de dépendances.
