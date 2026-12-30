@@ -159,7 +159,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
           database__connection__database: 'ghost',
           privacy__useTinfoil: String(privacy__useTinfoil),
           privacy__useUpdateCheck: 'false',
-          security__staffDeviceVerification: 'false',
+          security__staffDeviceVerification: String(smtpCredentials !== null),
           referrerPolicy: 'no-referrer',
           ...smtpEnv,
         },

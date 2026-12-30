@@ -8,6 +8,6 @@ bare clone with no workspace, the full guide is at <https://docs.start9.com/pack
 
 ## This repo
 
-- **Keep `security__staffDeviceVerification` at `false`.** Ghost emails the verification code, so without SMTP enabling it locks staff out.
+- **Keep `security__staffDeviceVerification` tied to SMTP, never a bare `true`.** Ghost emails the verification code, so without SMTP enabling it locks staff out.
 - **`reset-password` needs both temp subcontainers** — the hash must come from the Ghost image's own bcrypt, and the write goes through the MySQL image.
 - **Don't replace the `ghost` health check with an HTTP probe** — only the `db_hash` row tells a first-start schema initialisation from a failure.
