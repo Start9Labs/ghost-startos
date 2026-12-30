@@ -1,9 +1,9 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '6.85.2:0',
+  version: '6.85.2:1',
   releaseNotes: {
-    en_US: `Updated Ghost to 6.85.2 and turned on sign-in codes for staff when SMTP is configured.
+    en_US: `Turns on sign-in codes for staff when SMTP is configured.
 
 **Before updating**
 
@@ -13,13 +13,8 @@ export const current = VersionInfo.of({
 **Security**
 
 - Returning staff signing in with a password on a new device must enter an emailed code
-- In Settings → Staff, you can also require the code on trusted devices when staff sign in with a password
-- Members who enter too many wrong sign-in codes must use the link in the email or request a new code
-
-Also includes minor fixes and dependency updates.
-
-[Full upstream release notes](https://github.com/TryGhost/Ghost/releases/tag/v6.85.2)`,
-    es_ES: `Ghost actualizado a 6.85.2 y activados los códigos de inicio de sesión para el personal cuando SMTP está configurado.
+- In Settings → Staff, you can also require the code on trusted devices when staff sign in with a password`,
+    es_ES: `Activa los códigos de inicio de sesión para el personal cuando SMTP está configurado.
 
 **Antes de actualizar**
 
@@ -29,13 +24,8 @@ Also includes minor fixes and dependency updates.
 **Seguridad**
 
 - Tras su primer inicio de sesión, el personal debe introducir un código enviado por correo al iniciar sesión con una contraseña en un dispositivo nuevo
-- En Settings → Staff también se puede exigir el código al iniciar sesión con una contraseña en dispositivos de confianza
-- Los miembros que fallen demasiadas veces el código de inicio de sesión deben usar el enlace del correo o solicitar un código nuevo
-
-También incluye correcciones menores y actualizaciones de dependencias.
-
-[Notas completas de la versión original](https://github.com/TryGhost/Ghost/releases/tag/v6.85.2)`,
-    de_DE: `Ghost auf 6.85.2 aktualisiert und Anmeldecodes für Mitarbeiter aktiviert, wenn SMTP eingerichtet ist.
+- En Settings → Staff también se puede exigir el código al iniciar sesión con una contraseña en dispositivos de confianza`,
+    de_DE: `Aktiviert Anmeldecodes für Mitarbeiter, wenn SMTP eingerichtet ist.
 
 **Vor dem Update**
 
@@ -45,13 +35,8 @@ También incluye correcciones menores y actualizaciones de dependencias.
 **Sicherheit**
 
 - Nach der ersten Anmeldung benötigen Mitarbeiter bei der Anmeldung mit Passwort auf einem neuen Gerät einen Code per E-Mail
-- Unter Settings → Staff können Sie den Code bei der Anmeldung mit Passwort auch auf vertrauenswürdigen Geräten verlangen
-- Mitglieder, die zu oft einen falschen Anmeldecode eingeben, müssen den Link in der E-Mail verwenden oder einen neuen Code anfordern
-
-Enthält außerdem kleinere Fehlerbehebungen und aktualisierte Abhängigkeiten.
-
-[Vollständige Versionshinweise](https://github.com/TryGhost/Ghost/releases/tag/v6.85.2)`,
-    pl_PL: `Zaktualizowano Ghost do wersji 6.85.2 i włączono kody logowania dla personelu, gdy SMTP jest skonfigurowane.
+- Unter Settings → Staff können Sie den Code bei der Anmeldung mit Passwort auch auf vertrauenswürdigen Geräten verlangen`,
+    pl_PL: `Włącza kody logowania dla personelu, gdy SMTP jest skonfigurowane.
 
 **Przed aktualizacją**
 
@@ -61,13 +46,8 @@ Enthält außerdem kleinere Fehlerbehebungen und aktualisierte Abhängigkeiten.
 **Bezpieczeństwo**
 
 - Po pierwszym zalogowaniu personel musi podać kod z e-maila przy logowaniu hasłem na nowym urządzeniu
-- W Settings → Staff możesz wymagać kodu przy logowaniu hasłem również na zaufanych urządzeniach
-- Członkowie, którzy zbyt wiele razy podadzą błędny kod logowania, muszą użyć linku z wiadomości e-mail lub poprosić o nowy kod
-
-Zawiera też drobne poprawki i aktualizacje zależności.
-
-[Pełne informacje o wydaniu](https://github.com/TryGhost/Ghost/releases/tag/v6.85.2)`,
-    fr_FR: `Ghost mis à jour vers 6.85.2, avec les codes de connexion activés pour le personnel lorsque SMTP est configuré.
+- W Settings → Staff możesz wymagać kodu przy logowaniu hasłem również na zaufanych urządzeniach`,
+    fr_FR: `Active les codes de connexion pour le personnel lorsque SMTP est configuré.
 
 **Avant la mise à jour**
 
@@ -77,12 +57,7 @@ Zawiera też drobne poprawki i aktualizacje zależności.
 **Sécurité**
 
 - Après leur première connexion, les membres du personnel doivent saisir un code reçu par e-mail lorsqu’ils se connectent avec un mot de passe depuis un nouvel appareil
-- Dans Settings → Staff, vous pouvez aussi exiger le code lors des connexions par mot de passe depuis un appareil de confiance
-- Les membres qui saisissent trop de codes de connexion erronés doivent utiliser le lien reçu par e-mail ou demander un nouveau code
-
-Comprend aussi des corrections mineures et des mises à jour de dépendances.
-
-[Notes de version complètes](https://github.com/TryGhost/Ghost/releases/tag/v6.85.2)`,
+- Dans Settings → Staff, vous pouvez aussi exiger le code lors des connexions par mot de passe depuis un appareil de confiance`,
   },
   migrations: {
     up: async ({ effects }) => {},
